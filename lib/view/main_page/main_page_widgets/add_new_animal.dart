@@ -1,0 +1,44 @@
+
+import 'package:animoo/core/resources/app_navigation.dart';
+import 'package:flutter/material.dart';
+
+import '../../../core/resources/colors.dart';
+import '../../../core/resources/font_size.dart';
+import '../../../core/resources/fonts_family.dart';
+import '../../../core/resources/routes_maneger.dart';
+import '../../../core/resources/width.dart';
+
+class AddNewAnimal extends StatelessWidget {
+  const AddNewAnimal({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      spacing: WidthManager.w95,
+      children: [
+        Text(
+          "All Animal ( 10 )",
+          style: TextStyle(
+            color: ColorsManager.black,
+            fontFamily: FontsFamily.poppins,
+            fontSize: FontSize.f16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        InkWell(
+          child: Text(
+            "Add New Animal",
+            style: TextStyle(
+              color: ColorsManager.black,
+              fontFamily: FontsFamily.otama,
+              fontSize: FontSize.f12,
+            ),
+          ),
+          onTap: () => AppNavigation.pushNamed(RoutesNames.animal, context),
+        ),
+      ],
+    );
+  }
+}
